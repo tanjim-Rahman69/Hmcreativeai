@@ -1,3 +1,4 @@
+import { TH } from './theme'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -59,7 +60,7 @@ export function Capsule3D({ vw }: { vw: number }) {
 
   useFrame(({ clock, pointer }, dt) => {
     const f = S.f, t = clock.elapsedTime, s = st.current, o = g.current!, c = cap.current!
-    const appear = ease(clamp((f - 0.22) / 0.28))
+    const appear = ease(clamp((f - 0.16) / 0.26))
     o.visible = appear > 0.001
     // pointer-driven rotation gives real reflections
     o.rotation.y += ((pointer.x * 0.32 + Math.sin(t * 0.5) * 0.05) - o.rotation.y) * 0.06
@@ -67,10 +68,10 @@ export function Capsule3D({ vw }: { vw: number }) {
     const bob = Math.sin(t * 1.3) * 0.035
     o.position.set(0, PC(1) + 0.4 + bob - (1 - appear) * 0.5, 0)
     o.scale.setScalar(scale * (0.94 + 0.06 * appear))
-    kit.glassF.opacity = 0.1 * appear; kit.glassB.opacity = 0.07 * appear; kit.capM.opacity = appear; kit.label.opacity = appear
+    kit.glassF.opacity = (TH.light ? 0.22 : 0.1) * appear; kit.glassB.opacity = (TH.light ? 0.16 : 0.07) * appear; kit.capM.opacity = appear; kit.label.opacity = appear
 
     // cap state machine
-    if (f > 0.86) s.want = true; else if (f < 0.8) s.want = false
+    if (f > 0.72) s.want = true; else if (f < 0.66) s.want = false
     const DROP = 0.62
     if (s.want) {
       if (s.drop < DROP) s.drop = Math.min(DROP, s.drop + dt)

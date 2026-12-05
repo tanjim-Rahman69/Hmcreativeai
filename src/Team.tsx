@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion
 import { Reveal } from './ui'
 
 const photos = import.meta.glob<string>('./assets/team/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
+if (typeof window !== 'undefined') Object.values(photos).forEach((u) => { new Image().src = u })
 const photoOf = (key: string) => Object.entries(photos).find(([k]) => k.toLowerCase().includes(key))?.[1]
 
 const PEOPLE = [
@@ -24,9 +25,9 @@ function Card({ p, x, y, s, ry, o, z, shade, front }: { p: (typeof PEOPLE)[numbe
   const src = photoOf(p.key)
   return (
     <motion.div className="absolute left-1/2 top-1/2" style={{ x, y, scale: s, rotateY: ry, opacity: o, zIndex: z, marginLeft: 'calc(var(--cw) / -2)', marginTop: 'calc(var(--ch) / -2)', width: 'var(--cw)', height: 'var(--ch)', willChange: 'transform' }}>
-      <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-[#1a0309]"
+      <div className="surf-dark relative h-full w-full overflow-hidden rounded-[28px] bg-[#1a0309]"
         style={{ boxShadow: front ? '0 70px 130px -10px rgba(0,0,0,.95), 0 0 0 2px rgba(255,255,255,.28), inset 0 1px 0 rgba(255,255,255,.4)' : '0 40px 80px -10px rgba(0,0,0,.8), 0 0 0 2px rgba(255,194,209,.22), inset 0 1px 0 rgba(255,255,255,.3)' }}>
-        {src ? <img src={src} alt={p.name} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} draggable={false} />
+        {src ? <img src={src} alt={p.name} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: '50% 30%' }} draggable={false} decoding="sync" fetchPriority="high" />
           : <div className="absolute inset-0 grid place-items-center bg-[#3a0816]"><span className="hv text-6xl">{p.mono}</span></div>}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 24%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 52%,rgba(0,0,0,.85) 72%,#050102 100%)' }} />
         <div className="absolute inset-x-0 top-0 p-5 sm:p-6">
@@ -60,7 +61,7 @@ export default function Team() {
   const head = useTransform(p, [0, 0.04, 0.96, 1], [0, 1, 1, 1])
   return (
     <section ref={sec} id="team" className="relative z-10" style={{ height: mobile ? '240vh' : '200vh' }}>
-      <div className="sticky top-0 h-screen overflow-hidden" style={{ ['--cw' as string]: mobile ? 'min(82vw,360px)' : 'min(400px,29vw)', ['--ch' as string]: mobile ? 'min(66vh,540px)' : 'min(61vh,540px)', }}>
+      <div className="sticky top-0 h-svh overflow-hidden" style={{ ['--cw' as string]: mobile ? 'min(82vw,360px)' : 'min(400px,29vw)', ['--ch' as string]: mobile ? 'min(66svh,540px)' : 'min(61vh,540px)', }}>
         <motion.div style={{ opacity: head }} className="absolute inset-x-0 top-[9.5vh] z-30 text-center">
           <Reveal text="Our *introduction*" className="hv hv-shadow text-[clamp(1.8rem,4.2vw,3.6rem)]" />
         </motion.div>

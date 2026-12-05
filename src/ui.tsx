@@ -14,7 +14,7 @@ export function Reveal({ text, className = '', delay = 0, as: Tag = 'h2' }: { te
     <Tag ref={ref as never} className={className}>
       {words.map(({ w, accent, i }) => (
         <span key={i} className="mr-[0.24em] inline-block overflow-hidden pb-[0.16em] -mb-[0.16em] pt-[0.1em] -mt-[0.1em] align-top">
-          <motion.span className={'inline-block ' + (accent ? 'text-[#FFC2D1]' : '')} initial={{ y: '115%', opacity: 0, filter: 'blur(8px)' }}
+          <motion.span className={'inline-block ' + (accent ? 'text-[color:var(--acc)]' : '')} initial={{ y: '115%', opacity: 0, filter: 'blur(8px)' }}
             animate={on ? { y: '0%', opacity: 1, filter: 'blur(0px)' } : { y: '115%', opacity: 0, filter: 'blur(8px)' }}
             transition={on ? { duration: 0.9, delay: delay + i * 0.06, ease: EASE } : { duration: 0.3 }}>{w}</motion.span>
         </span>
@@ -45,5 +45,5 @@ export function Tilt({ children, className = '', max = 9 }: { children: ReactNod
   )
 }
 
-export const glass = 'rounded-[28px] border border-white/[.14] shadow-[0_30px_70px_-25px_rgba(0,0,0,.65),inset_0_1px_0_rgba(255,255,255,.3)]'
-export const glassBg = { background: 'linear-gradient(165deg,rgba(255,255,255,.08),transparent 40%),linear-gradient(180deg,#2c0814 0%,#17030a 55%,#0f0206 100%)' }
+export const glass = 'rounded-[28px] border border-white/[.14] glass-sh'
+export const glassBg = { background: 'var(--glass-bg)' }

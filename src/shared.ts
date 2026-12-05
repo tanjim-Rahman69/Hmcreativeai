@@ -22,7 +22,8 @@ export const V = { y: 0, vh: typeof window === 'undefined' ? 800 : window.innerH
 if (typeof window !== 'undefined') {
   V.y = window.scrollY
   window.addEventListener('scroll', () => { V.y = window.scrollY }, { passive: true })
-  window.addEventListener('resize', () => { V.vh = window.innerHeight }, { passive: true })
+  let lw = window.innerWidth
+  window.addEventListener('resize', () => { const w = window.innerWidth; if (w !== lw || !window.matchMedia('(pointer:coarse)').matches) { lw = w; V.vh = window.innerHeight } }, { passive: true })
 }
 /* weak / touch devices get a lighter 3D scene (same look, less work) */
 export const LITE = typeof window !== 'undefined' && (window.matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4)
