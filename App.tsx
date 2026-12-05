@@ -9,6 +9,8 @@ import Team from './Team'
 import Contact from './Contact'
 import { Gallery } from './cards'
 import { L, V, capClose, goTo } from './shared'
+import Skyline from './Skyline'
+import IntroVideo from './IntroVideo'
 
 const Stage = lazy(() => import('./Scene3D'))
 
@@ -22,7 +24,7 @@ function HeroWord({ w, i, accent, ex }: { w: string; i: number; accent: boolean;
   return (
     <span className={WRAP}>
       <motion.span className="inline-block" initial={hid} animate={shown} transition={{ duration: 1.3, delay: 0.35 + i * 0.09, ease: EASE }}>
-        <motion.span className={'inline-block ' + (accent ? 'text-[#FFC2D1]' : '')} style={{ y, opacity: o }}>{w}</motion.span>
+        <motion.span className={'inline-block ' + (accent ? 'text-[color:var(--acc)]' : '')} style={{ y, opacity: o }}>{w}</motion.span>
       </motion.span>
     </span>
   )
@@ -32,7 +34,7 @@ function Word({ w, i, accent, when }: { w: string; i: number; accent: boolean; w
   return (
     <span ref={ref} className={WRAP}>
       <motion.span className="inline-block" initial={hid} animate={on ? shown : hid} transition={on ? { duration: 0.9, delay: 0.15 + i * 0.06, ease: EASE } : { duration: 0.25, ease: 'easeIn' }}>
-        <span className={'inline-block ' + (accent ? 'text-[#FFC2D1]' : '')}>{w}</span>
+        <span className={'inline-block ' + (accent ? 'text-[color:var(--acc)]' : '')}>{w}</span>
       </motion.span>
     </span>
   )
@@ -52,10 +54,18 @@ function Exit({ a, b, children, className }: { a: number; b: number; children: R
 const fade = (d: number) => ({ initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1.1, delay: d, ease: EASE } })
 
 const Backdrop = memo(function Backdrop() {
+  const { scrollY } = useScroll(), y = useTransform(scrollY, [0, 6000], [0, -240])
+  const vh = typeof window === 'undefined' ? 800 : window.innerHeight
+  const sy = useTransform(scrollY, [0, vh * 1.5], [-vh * 0.26, 0]), so = useTransform(scrollY, [0, vh * 1.5], [1, 0.4])
   return (
-    <div className="bg-grad fixed inset-0 z-0 overflow-hidden">
-      <div className="bg-orb" style={{ width: '60vw', height: '60vw', left: '-15vw', top: '-19vw', background: 'radial-gradient(closest-side,rgba(255,60,100,.38),rgba(255,60,100,.16) 55%,transparent)', animation: 'drift1 16s ease-in-out infinite' }} />
-      <div className="bg-orb" style={{ width: '54vw', height: '54vw', right: '-17vw', bottom: '-21vw', background: 'radial-gradient(closest-side,rgba(120,10,40,.55),rgba(120,10,40,.22) 55%,transparent)', animation: 'drift2 20s ease-in-out infinite' }} />
+    <div className="fixed inset-0 z-0 overflow-hidden">
+      <div className="bg-layer bg-dark" /><div className="bg-layer bg-light" />
+      <motion.div className="bgm absolute inset-x-0 -inset-y-[14vh]" style={{ y }}>
+        <div className="bg-orb o1" style={{ width: '62vw', height: '62vw', left: '-14vw', top: '-8vw', animation: 'drift1 18s ease-in-out infinite' }} />
+        <div className="bg-orb o2" style={{ width: '58vw', height: '58vw', right: '-16vw', bottom: '-10vw', animation: 'drift2 23s ease-in-out infinite' }} />
+        <div className="bg-orb o3" style={{ width: '46vw', height: '46vw', left: '36vw', top: '26vh', animation: 'drift3 27s ease-in-out infinite' }} />
+      </motion.div>
+      <motion.div className="absolute inset-0" style={{ y: sy, opacity: so }}><Skyline /></motion.div>
     </div>
   )
 })
@@ -111,13 +121,14 @@ function Site() {
       <ServiceDetail />
       <main className="relative z-10">
         <section className="relative h-screen">
-          <div className="absolute inset-x-0 top-[14vh] px-5 text-center">
-            <h1 className="hv hv-shadow mx-auto max-w-[24ch] text-[clamp(1.7rem,4.5vw,4.2rem)]"><Words hero text="Are you also struggling with *online marketing?*" /></h1>
+          <div className="absolute inset-x-0 top-[12vh] px-5 text-center">
+            <h1 className="hv hv-shadow mx-auto max-w-[24ch] text-[clamp(1.7rem,4.5vw,4.2rem)]"><Words hero text="Are you also struggling with *online presence?*" /></h1>
             <Exit a={0.03} b={0.3}>
-              <motion.div {...fade(1.4)} className="mt-8 flex flex-wrap justify-center gap-3">
-                <button onClick={() => goTo('contact')} className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#ee0039] shadow-[0_12px_30px_rgba(0,0,0,.35)] transition hover:-translate-y-0.5">Get a free brief →</button>
+              <motion.div {...fade(1.4)} className="mt-6 flex flex-wrap justify-center gap-3">
+                <button onClick={() => goTo('contact')} className="rounded-full px-7 py-3 text-sm font-semibold transition hover:-translate-y-0.5 btn-cta">Get a free brief →</button>
                 <button onClick={() => goTo('services')} className="rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold transition hover:bg-white/20">See how we fix it ↓</button>
               </motion.div>
+              <motion.div {...fade(1.7)} className="mt-4 md:mt-5"><IntroVideo /></motion.div>
             </Exit>
           </div>
         </section>

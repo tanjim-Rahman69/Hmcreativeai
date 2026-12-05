@@ -38,7 +38,7 @@ export default function Contact() {
             <AnimatePresence mode="wait">
               {state === 'done' ? (
                 <motion.div key="ok" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid min-h-[340px] place-items-center text-center">
-                  <div><div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-white text-2xl text-[#ee0039]">✓</div><h3 className="hv text-xl">Thank you</h3><p className="mt-2 text-white/65">We got your brief and will reply soon.</p></div>
+                  <div><div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full text-2xl btn-cta">✓</div><h3 className="hv text-xl">Thank you</h3><p className="mt-2 text-white/65">We got your brief and will reply soon.</p></div>
                 </motion.div>
               ) : (
                 <motion.form key="f" onSubmit={submit} name="inquiry" method="POST" data-netlify="true" className="space-y-4" exit={{ opacity: 0 }}>
@@ -51,12 +51,12 @@ export default function Contact() {
                     <p className="mb-2 text-[12px] font-semibold uppercase tracking-[.12em] text-white/60">What do you need?</p>
                     <div className="flex flex-wrap gap-2">{CATEGORIES.map((c) => {
                       const on = sel.includes(c.title)
-                      return <button type="button" key={c.id} onClick={() => toggle(c.title)} className={'rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition ' + (on ? 'border-white bg-white text-[#ee0039]' : 'border-white/20 bg-white/[.06] text-white/85 hover:bg-white/15')}>{c.title}</button>
+                      return <button type="button" key={c.id} onClick={() => toggle(c.title)} className={'rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition ' + (on ? 'border-transparent btn-cta' : 'border-white/20 bg-white/[.06] text-white/85 hover:bg-white/15')}>{c.title}</button>
                     })}</div>
                   </div>
                   <textarea name="message" rows={4} placeholder="Tell us about your business (optional)" className={field + ' resize-none'} />
-                  <button disabled={state === 'sending'} className="w-full rounded-full bg-white py-3.5 text-sm font-semibold text-[#ee0039] shadow-[0_14px_34px_rgba(0,0,0,.35)] transition hover:-translate-y-0.5 disabled:opacity-60">{state === 'sending' ? 'Sending…' : 'Send brief →'}</button>
-                  {state === 'error' && <p className="text-center text-[13px] text-[#FFC2D1]">Could not send right now. Please email {SITE.email} or call {SITE.phones[0].label}.</p>}
+                  <button disabled={state === 'sending'} className="w-full rounded-full py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 disabled:opacity-60 btn-cta">{state === 'sending' ? 'Sending…' : 'Send brief →'}</button>
+                  {state === 'error' && <p className="text-center text-[13px] text-[color:var(--acc)]">Could not send right now. Please email {SITE.email} or call {SITE.phones[0].label}.</p>}
                 </motion.form>
               )}
             </AnimatePresence>

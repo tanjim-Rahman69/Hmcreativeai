@@ -1,3 +1,4 @@
+import { TH } from './theme'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
@@ -51,7 +52,7 @@ function Road() {
     })
     t.wrapS = THREE.RepeatWrapping; t.repeat.set(24, 1); return t
   }, [])
-  useFrame((_, dt) => { tex.offset.x += dt * (0.9 + ease(clamp((S.f - 0.05) / 0.3)) * 0.9); g.current!.visible = S.f < 0.9; mm.current!.opacity = 0.5 * (1 - ease(clamp(S.f / 0.5))); mf.current!.opacity = 0.3 * (1 - ease(clamp(S.f / 0.5))) })
+  useFrame((_, dt) => { tex.offset.x += dt * (0.9 + ease(clamp((S.f - 0.05) / 0.3)) * 0.9); g.current!.visible = S.f < 0.9; const fade = 1 - ease(clamp(S.f / 0.5)), lt = TH.light; mm.current!.opacity = (lt ? 0.16 : 0.5) * fade; mf.current!.opacity = (lt ? 0.12 : 0.3) * fade; mf.current!.color.set(lt ? '#4f8fe0' : '#2a0410') })
   return (
     <group ref={g}><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 1]} renderOrder={-1}>
       <planeGeometry args={[60, 8]} /><meshBasicMaterial ref={mm} map={tex} transparent depthWrite={false} toneMapped={false} />
@@ -73,12 +74,12 @@ function Runner() {
     c.fillStyle = r; c.fillRect(0, 0, 128, 128)
   }), [])
   const put = (t: THREE.Texture, i: number) => t.offset.set((i % cols) / cols, 1 - (Math.floor(i / cols) + 1) / rows)
-  useFrame(({ clock, pointer }, dt) => {
-    const t = clock.elapsedTime, e = ease(clamp(t / 2)), s = ease(clamp((S.f - 0.05) / 0.3))
+  useFrame(({ clock, pointer, size }, dt) => {
+    const t = clock.elapsedTime, e = ease(clamp(t / 2)), s = ease(clamp((S.f - 0.05) / 0.3)), dy = size.width / size.height > 1.2 ? HERO_DROP : PHONE_DROP
     g.current!.visible = S.f < 0.7
     fr.current = (fr.current + dt * fps * 1.25 * (1 + s * 0.4)) % n
     const i0 = Math.floor(fr.current); put(A, i0); put(Bt, (i0 + 1) % n); mb.current!.opacity = fr.current - i0
-    g.current!.position.set(-9 + (rest + 9) * e + s * 17, 0, 0.7)
+    g.current!.position.set(-9 + (rest + 9) * e + s * 17, -dy * (1 - s), 0.7)
     g.current!.rotation.y = clamp(pointer.x, -1, 1) * 0.16
     const air = Math.abs(Math.sin((fr.current / n) * Math.PI * 4))
     sh.current!.scale.set(1.4 - air * 0.12, 0.32 - air * 0.03, 1)
@@ -118,7 +119,7 @@ const ITEMS = Array.from({ length: N }, (_, i) => {
   return {
     wall, extra: null as Extra | null, logo: i < 15 ? i : (i * 4 + 3) % 15,
     sx: (r2 - 0.5) * 9, sy: 5.5 + r3 * 2, ph: r * 6.28, hz: (rnd(i + 7) - 0.5) * 0.5,
-    a: wall ? 0.06 + i * 0.012 : 0.14 + ((i - 15) / 21) * 0.28, d: 0.3 + r * 0.12,
+    a: wall ? 0.05 + i * 0.01 : 0.12 + ((i - 15) / 21) * 0.22, d: 0.24 + r * 0.1,
     rest: pileRest(i), rq: new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(i + 31) * 6.28, rnd(i + 41) * 6.28, rnd(i + 61) * 6.28)),
   }
 })
@@ -127,6 +128,8 @@ const heroHome = (i: number, aspect: number): [number, number] => {
   return [x0 + (i % cols) * dx + (row % 2) * 0.4 + (rnd(i + 3) - 0.5) * 0.12, 0.55 + row * 0.66 + (rnd(i + 9) - 0.5) * 0.1]
 }
 const TS = 0.46 // token size in hero
+const PHONE_DROP = 0.7 // phone: small drop so the video fits above the scene
+const HERO_DROP = 1.15 // desktop: hero scene sits lower so the intro video has room
 
 function Tokens({ k, aspect }: { k: number; aspect: number }) {
   const texs = useLoader(THREE.TextureLoader, LOGO_URLS)
@@ -165,7 +168,7 @@ function Tokens({ k, aspect }: { k: number; aspect: number }) {
       if (it.wall) {
         const [hx, hy] = heroHome(n, aspect), rise = ease(clamp((t - 0.6 - n * 0.11) / 1))
         px = hx * k + Math.sin(t * 0.9 + it.ph) * 0.08 + Math.sin(t * 2.2 + n) * 0.02; pz = it.hz
-        py = hy * k * rise - 1.2 * (1 - rise) + Math.sin(t * 1.7 + it.ph) * 0.07; sc = TS * k * Math.max(rise, 0.0001)
+        py = hy * k * rise - 1.2 * (1 - rise) + Math.sin(t * 1.7 + it.ph) * 0.07 - (aspect > 1.2 ? HERO_DROP : PHONE_DROP) * (1 - ease(clamp((S.f - 0.05) / 0.3))); sc = TS * k * Math.max(rise, 0.0001)
       } else if (u > 0) sc = 0.42
       if (sc === 0) { o.visible = false; return }
       o.visible = true

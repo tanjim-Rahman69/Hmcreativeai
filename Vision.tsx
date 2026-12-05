@@ -9,7 +9,7 @@ const Icon = ({ k }: { k: number }) => {
     <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.2" /></>,
   ][k]
   return (
-    <motion.svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
+    <motion.svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"
       initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: false }} transition={{ duration: 1.4, ease: EASE }}>{p}</motion.svg>
   )
 }
@@ -43,7 +43,7 @@ export default function Vision() {
       </div>
       <Rise delay={0.1} className="mt-12 flex flex-col items-center">
         <Reveal text="You grow. We handle *the rest.*" className="hv hv-shadow text-[clamp(1.5rem,3.4vw,3rem)]" />
-        <button onClick={() => goTo('contact')} className="mt-8 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#ee0039] shadow-[0_14px_34px_rgba(0,0,0,.35)] transition hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,.4)]">Start a project →</button>
+        <button onClick={() => goTo('contact')} className="mt-8 rounded-full px-8 py-3.5 text-sm font-semibold transition hover:-translate-y-1 hover: btn-cta">Start a project →</button>
       </Rise>
     </section>
   )

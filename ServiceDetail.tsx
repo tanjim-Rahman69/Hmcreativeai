@@ -26,7 +26,7 @@ export default function ServiceDetail() {
       {cat && (
         <motion.div key="sd" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
           className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain" data-lenis-prevent role="dialog" aria-modal="true" aria-label={cat.title}
-          style={{ background: `radial-gradient(70% 60% at 85% 0%,${cat.accent}55,transparent 60%),linear-gradient(160deg,#2c0814 0%,#17030a 55%,#0b0105 100%)` }}>
+          style={{ background: `radial-gradient(70% 60% at 85% 0%,${cat.accent}55,transparent 60%),var(--sd-base)` }}>
           <motion.div key={cat.id} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }}
             className="mx-auto grid min-h-full w-full max-w-6xl gap-10 px-5 pb-28 pt-24 lg:grid-cols-[.9fr_1.1fr] lg:gap-16 lg:pt-28">
             <div className="lg:sticky lg:top-28 lg:self-start">
@@ -35,7 +35,7 @@ export default function ServiceDetail() {
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/70">{cat.goal}</p>
               <div className="mt-6 h-[3px] w-24 rounded-full" style={{ background: cat.accent }} />
               <div className="mt-9 flex flex-wrap gap-3">
-                <button onClick={pick} className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#ee0039] shadow-[0_14px_34px_rgba(0,0,0,.35)] transition hover:-translate-y-0.5">Get this service →</button>
+                <button onClick={pick} className="rounded-full px-7 py-3 text-sm font-semibold transition hover:-translate-y-0.5 btn-cta">Get this service →</button>
                 <button onClick={close} className="rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold transition hover:bg-white/20">Back to all</button>
               </div>
             </div>
@@ -49,11 +49,11 @@ export default function ServiceDetail() {
               ))}
             </ol>
           </motion.div>
-          <button onClick={close} aria-label="Close" className="fixed right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/30 text-lg transition hover:bg-white/20">✕</button>
+          <button onClick={close} aria-label="Close" className="fixed right-5 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/30 text-lg text-white transition hover:bg-white/20">✕</button>
           <div className="fixed inset-x-0 bottom-5 z-10 flex justify-center gap-3">
-            <button onClick={() => go(k - 1)} aria-label="Previous service" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/40 transition hover:bg-white/20">←</button>
-            <span className="grid place-items-center rounded-full border border-white/15 bg-black/40 px-4 text-xs text-white/70">{cat.no} / {String(CATEGORIES.length).padStart(2, '0')}</span>
-            <button onClick={() => go(k + 1)} aria-label="Next service" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/40 transition hover:bg-white/20">→</button>
+            <button onClick={() => go(k - 1)} aria-label="Previous service" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/40 text-white transition hover:bg-white/20">←</button>
+            <span className="grid place-items-center rounded-full border border-white/15 bg-black/40 px-4 text-xs text-white/80">{cat.no} / {String(CATEGORIES.length).padStart(2, '0')}</span>
+            <button onClick={() => go(k + 1)} aria-label="Next service" className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-black/40 text-white transition hover:bg-white/20">→</button>
           </div>
         </motion.div>
       )}
